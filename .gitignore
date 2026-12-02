@@ -1,0 +1,13 @@
+# Dependencies and build outputs
+**/node_modules/
+**/dist/
+
+# Local environment files (keep examples)
+**/.env
+**/.env.*
+!**/.env.example
+
+# Deployment and editor files
+**/.vercel/
+.DS_Store
+Thumbs.db
