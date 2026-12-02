@@ -2,6 +2,7 @@ import { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import { BrowserRouter, Link, Navigate, Route, Routes, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { ArrowRight, ArrowLeft, BookOpen, Search, GraduationCap, Users, Check, Clock3, CalendarDays, Eye, EyeOff, UserRound, Save, Sparkles } from 'lucide-react';
 import { api } from './api.js';
+import { supabase } from '@/lib/supabase'
 
 const Auth = createContext(null);
 function AuthProvider({children}){const [session,setSession]=useState(null);const value=useMemo(()=>({...session,async login(data){const r=await api.login(data);const s={token:r.token,user:r.user};setSession(s);return s;},async register(data){const r=await api.register(data);const s={token:r.token,user:r.user};setSession(s);return s;},logout(){setSession(null);}}),[session]);return <Auth.Provider value={value}>{children}</Auth.Provider>}
